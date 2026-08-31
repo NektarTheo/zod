@@ -230,7 +230,7 @@ test("continuability", () => {
         "message": "Invalid emoji",
         "origin": "string",
         "path": [],
-        "pattern": "/^[\\p{Extended_Pictographic}\\p{Emoji_Component}]+$/u",
+        "pattern": "/^(?=\\p{Emoji_Component}*[\\p{Extended_Pictographic}\\p{Regional_Indicator}⃣])[\\p{Extended_Pictographic}\\p{Emoji_Component}]+$/u",
       },
       {
         "code": "custom",

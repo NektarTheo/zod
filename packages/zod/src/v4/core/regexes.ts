@@ -61,7 +61,9 @@ export const browserEmail: RegExp =
 // from https://thekevinscott.com/emojis-in-javascript/#writing-a-regular-expression
 
 // Single character class, not an alternation: the two properties overlap (U+1F9B0-U+1F9B3), so `(A|B)+` backtracks exponentially on a failed match.
-const _emoji: string = `^[\\p{Extended_Pictographic}\\p{Emoji_Component}]+$`;
+// Emoji_Component alone is digits, `#`, `*`, regional indicators, skin tone modifiers, ZWJ and variation selectors, so the lookahead requires one pictograph, regional indicator or enclosing keycap;
+// it may only cross components to reach it, which lets ordinary text fail at the first character instead of scanning to the end.
+const _emoji: string = `^(?=\\p{Emoji_Component}*[\\p{Extended_Pictographic}\\p{Regional_Indicator}⃣])[\\p{Extended_Pictographic}\\p{Emoji_Component}]+$`;
 export function emoji(): RegExp {
   return new RegExp(_emoji, "u");
 }
